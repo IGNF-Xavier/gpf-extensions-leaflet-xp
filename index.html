@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaflet × Géoplateforme : extension expérimentale</title>
+<meta name="description" content="Extension Leaflet expérimentale et non officielle pour la Géoplateforme de l'IGN.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<h1>Une extension Leaflet pour la Géoplateforme</h1>
+<p>Couches, recherche, itinéraires, altimétrie, catalogue et photos de terrain sur les services de <code>data.geopf.fr</code>, avec <a href="https://leafletjs.com">Leaflet 1.9.4</a>. Un fichier JS, un fichier CSS, pas d'étape de build.</p>
+<div class="warn"><strong>Projet expérimental et non officiel</strong> (version 0.1.0). L'API publique peut changer sans préavis, aucune garantie n'est donnée. À valider avant tout usage en production.</div>
+
+<iframe class="demo tall" src="examples/index.html" title="Démonstration de tous les contrôles" allow="fullscreen"></iframe>
+<p class="demo-bar"><a href="examples/index.html">Ouvrir la démonstration en pleine page →</a> · <a href="examples/lambert93.html">Carte en Lambert 93 →</a></p>
+
+<div class="cards">
+<a class="card" href="docs/tutoriel.html"><b>Tutoriel</b>De la page vide à une carte complète, étape par étape.</a>
+<a class="card" href="docs/reference.html"><b>Référence</b>Couches, contrôles, options, méthodes, événements et services.</a>
+<a class="card" href="docs/exemples.html"><b>Exemples</b>Modifiez le code et voyez le résultat.</a>
+<a class="card" href="docs/migration.html"><b>Migration</b>Venir de l'ancienne extension Géoportail pour Leaflet.</a>
+</div>
+
+<h2>Installation</h2>
+<pre><code>&lt;link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"&gt;
+&lt;link rel="stylesheet" href="https://ignf-xavier.github.io/gpf-extensions-leaflet-xp/dist/leaflet-geoplateforme.css"&gt;
+&lt;script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"&gt;&lt;/script&gt;
+&lt;script src="https://ignf-xavier.github.io/gpf-extensions-leaflet-xp/dist/leaflet-geoplateforme.js"&gt;&lt;/script&gt;</code></pre>
+<p>Ces adresses suivent la branche principale et peuvent donc changer. Pour un projet, copiez le dossier <code>dist/</code> chez vous.</p>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

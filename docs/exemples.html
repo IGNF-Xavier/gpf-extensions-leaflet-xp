@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemples · Leaflet × Géoplateforme</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+<h1>Exemples</h1>
+<p>Choisissez un exemple, modifiez le code, puis exécutez-le. La variable de la carte est créée par l'exemple, dans un conteneur <code>#map</code>.</p>
+<div class="toolbar">
+    <label for="pick">Exemple</label> <select id="pick"></select>
+    <button type="button" class="primary" id="run">Exécuter (Ctrl+Entrée)</button>
+    <button type="button" id="reset">Réinitialiser</button>
+    <button type="button" id="copy">Copier la page complète</button>
+</div>
+<div class="playground">
+    <textarea id="code" spellcheck="false" aria-label="Code JavaScript de l'exemple"></textarea>
+    <iframe class="demo" id="out" title="Résultat" allow="fullscreen"></iframe>
+</div>
+</main>
+<script src="../assets/examples.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+    var ex = window.GPF_EXAMPLES, site = window.GPF_SITE;
+    var pick = document.getElementById('pick'), code = document.getElementById('code'), out = document.getElementById('out');
+    var PUBLIC = 'https://ignf-xavier.github.io/gpf-extensions-leaflet-xp/';
+    Object.keys(ex).forEach(function (k) { pick.add(new Option(ex[k].title, k)); });
+    function run() { out.srcdoc = site.page(code.value + '\n', site.root); }
+    function load(k) {
+        if (!ex[k]) { k = Object.keys(ex)[0]; }
+        pick.value = k;
+        code.value = ex[k].code;
+        run();
+    }
+    pick.addEventListener('change', function () { history.replaceState(null, '', '#' + pick.value); load(pick.value); });
+    document.getElementById('run').addEventListener('click', run);
+    document.getElementById('reset').addEventListener('click', function () { load(pick.value); });
+    document.getElementById('copy').addEventListener('click', function () {
+        var b = this;
+        navigator.clipboard.writeText(site.page(code.value + '\n', PUBLIC)).then(function () {
+            b.textContent = 'Copié';
+            setTimeout(function () { b.textContent = 'Copier la page complète'; }, 1500);
+        });
+    });
+    code.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
+    });
+    window.addEventListener('hashchange', function () { load(location.hash.slice(1)); });
+    load(location.hash.slice(1));
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoriel · Leaflet × Géoplateforme</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="doc">
+<aside class="toc"></aside>
+<article>
+<h1>Tutoriel</h1>
+<p>Il faut un éditeur de texte, un navigateur et des notions de HTML et JavaScript. Aucune clé n'est nécessaire pour les ressources publiques.</p>
+
+<h2 id="preparer">1. Préparer la page</h2>
+<p>Créez un fichier <code>carte.html</code>. La carte a besoin d'un conteneur qui a une hauteur.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"&gt;
+  &lt;link rel="stylesheet" href="https://ignf-xavier.github.io/gpf-extensions-leaflet-xp/dist/leaflet-geoplateforme.css"&gt;
+  &lt;style&gt;html, body, #map { height: 100%; margin: 0; }&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="map"&gt;&lt;/div&gt;
+  &lt;script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"&gt;&lt;/script&gt;
+  &lt;script src="https://ignf-xavier.github.io/gpf-extensions-leaflet-xp/dist/leaflet-geoplateforme.js"&gt;&lt;/script&gt;
+  &lt;script&gt;
+    // le code des étapes suivantes va ici
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Servez le dossier en HTTP, puis ouvrez <code>http://localhost:8000/carte.html</code> :</p>
+<pre><code>python -m http.server</code></pre>
+
+<h2 id="carte">2. Afficher le Plan IGN</h2>
+<p><code>L.geoplateforme.wmts()</code> crée une couche de tuiles. Pour les couches courantes, format, style et plage de zooms sont déjà connus.</p>
+<div data-demo="carte"></div>
+
+<h2 id="couches">3. Superposer et piloter des couches</h2>
+<p>Le <code>layerSwitcher</code> gère la visibilité, l'opacité et l'ordre (glisser-déposer). La première couche de la liste est en dessous.</p>
+<div data-demo="couches"></div>
+
+<h2 id="recherche">4. Chercher un lieu</h2>
+<p>La recherche propose adresses, lieux et parcelles. Les contrôles émettent des événements : ici <code>select</code>.</p>
+<div data-demo="recherche"></div>
+
+<h2 id="itineraire">5. Calculer un itinéraire</h2>
+<p>Les points se choisissent dans le panneau, ou par code avec <code>setPoints()</code> puis <code>compute()</code>.</p>
+<div data-demo="itineraire"></div>
+
+<h2 id="profil">6. Tracer un profil altimétrique</h2>
+<div data-demo="profil"></div>
+
+<h2 id="catalogue">7. Ajouter des couches du catalogue</h2>
+<p>Le catalogue interroge l'index de la Géoplateforme (API Recherche). Ajoutez une couche avec « + », puis interrogez ses objets.</p>
+<div data-demo="catalogue"></div>
+
+<h2 id="wfs">8. Charger des données vecteur (WFS)</h2>
+<p>Les objets de l'emprise visible sont chargés à partir du zoom <code>minZoom</code>. Un clic affiche leurs attributs.</p>
+<div data-demo="wfs"></div>
+
+<h2 id="outils">9. Mesurer, comparer, exporter</h2>
+<div data-demo="mesures"></div>
+
+<h2 id="panoramax">10. Voir des photos de terrain</h2>
+<p>La couverture Panoramax apparaît au zoom 12 ; les photos se choisissent à partir du zoom 15. Les photos à 360° s'explorent à la souris.</p>
+<div data-demo="panoramax"></div>
+
+<h2 id="lambert93">11. Travailler en Lambert 93</h2>
+<p>Ajoutez Proj4 et Proj4Leaflet, donnez le CRS à la carte et utilisez les couches publiées avec le suffixe <code>.L93</code>.</p>
+<pre><code>&lt;script src="https://unpkg.com/proj4@2.9.2/dist/proj4.js"&gt;&lt;/script&gt;
+&lt;script src="https://unpkg.com/proj4leaflet@1.0.2/src/proj4leaflet.js"&gt;&lt;/script&gt;</code></pre>
+<pre><code>var map = L.map('map', { crs: L.geoplateforme.crs.EPSG2154, center: [48.85, 2.35], zoom: 12 });
+L.geoplateforme.wmts({ layer: 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2.L93' }).addTo(map);</code></pre>
+<p><a href="../examples/lambert93.html">Voir la carte en Lambert 93 →</a></p>
+
+<h2 id="suite">Et ensuite ?</h2>
+<p>La <a href="reference.html">référence</a> détaille toutes les options.</p>
+</article>
+</main>
+<script src="../assets/examples.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

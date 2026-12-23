@@ -2,6 +2,8 @@
 
 > **⚠️ Projet expérimental et non officiel.** Cette extension est en cours de développement (version 0.1.0) : l'API publique peut changer sans préavis, elle n'a été testée que manuellement et aucune garantie n'est donnée. Elle s'appuie sur des services de la Géoplateforme et de Panoramax dont le comportement peut évoluer. À valider avant tout usage en production. Retours et signalements bienvenus dans les [issues](https://github.com/IGNF-Xavier/gpf-extensions-leaflet-xp/issues).
 
+**Documentation, tutoriel et exemples : https://ignf-xavier.github.io/gpf-extensions-leaflet-xp/**
+
 Extension [Leaflet](https://leafletjs.com) pour la **Géoplateforme de l'IGN** (`data.geopf.fr`). Elle reprend le périmètre fonctionnel de l'ancienne extension Géoportail pour Leaflet (`geoportal-extensions`), sans dépendre de l'ancien SDK ni d'une clé d'accès pour les ressources publiques, et y ajoute un catalogue de couches, l'interrogation d'objets, les mesures, un comparateur, l'export et Panoramax.
 
 - Cible : **Leaflet 1.9.x** (1.9.4, dernière version stable ; Leaflet 2.0 n'existe qu'en alpha et n'est pas ciblé).
@@ -137,7 +139,7 @@ L.geoplateforme.addMessages('fr', { search: 'Trouver un lieu' });         // lib
 - Interrogation d'objet : requiert une couche qui déclare un GetFeatureInfo ; les couches sans objets (fonds de carte) ne renvoient rien.
 - Capture et impression : les tuiles doivent être servies avec CORS (option `crossOrigin: true`, activée par défaut sur les couches WMTS/WMS). Les icônes de marqueurs sans CORS et les popups ne sont pas dessinées.
 - Panoramax : les photos s'affichent à partir du zoom 15 ; les photos à 360° sont affichées par le visualiseur intégré (si WebGL est disponible, sinon image à plat et lien vers Panoramax). Le visualiseur utilise la définition `sd` de la photo, sans suivi de séquence en 360° autre que précédente/suivante. Les tuiles denses (Paris) sont lourdes (plusieurs centaines de Ko).
-- Testé sur Leaflet 1.9.4 dans un navigateur Chromium, avec les services réels. Pas de suite de tests automatisés. Les essais ont couvert chaque contrôle par des appels programmatiques ; les interactions à la souris n'ont été exercées que sur le survol (MousePosition).
+- Testé sur Leaflet 1.9.4 dans un navigateur Chromium, avec les services réels. Pas de suite de tests automatisés.
 
 ## Licence
 

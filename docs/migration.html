@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration · Leaflet × Géoplateforme</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="doc">
+<aside class="toc"></aside>
+<article>
+<h1>Venir de l'ancienne extension Géoportail</h1>
+<p>Cette extension reprend le périmètre fonctionnel de la partie Leaflet de <code>geoportal-extensions</code>. Elle n'en est pas la suite officielle et les options ne sont pas toutes identiques : vérifiez chaque appel dans la <a href="reference.html">référence</a>.</p>
+
+<h2>Correspondance des noms</h2>
+<div class="table"><table>
+<tr><th>Ancienne extension</th><th>Ici</th></tr>
+<tr><td><code>L.geoportalLayer.WMTS</code></td><td><code>L.geoplateforme.wmts</code></td></tr>
+<tr><td><code>L.geoportalLayer.WMS</code></td><td><code>L.geoplateforme.wms</code></td></tr>
+<tr><td><code>L.geoportalControl.LayerSwitcher</code></td><td><code>L.geoplateforme.layerSwitcher</code></td></tr>
+<tr><td><code>L.geoportalControl.SearchEngine</code></td><td><code>L.geoplateforme.searchEngine</code></td></tr>
+<tr><td><code>L.geoportalControl.ReverseGeocode</code></td><td><code>L.geoplateforme.reverseGeocode</code></td></tr>
+<tr><td><code>L.geoportalControl.Route</code></td><td><code>L.geoplateforme.route</code></td></tr>
+<tr><td><code>L.geoportalControl.Isocurve</code></td><td><code>L.geoplateforme.isocurve</code></td></tr>
+<tr><td><code>L.geoportalControl.MousePosition</code></td><td><code>L.geoplateforme.mousePosition</code></td></tr>
+<tr><td><code>L.geoportalControl.ElevationPath</code></td><td><code>L.geoplateforme.elevationPath</code></td></tr>
+<tr><td><code>L.geoportalCRS.EPSG2154</code></td><td><code>L.geoplateforme.crs.EPSG2154</code></td></tr>
+</table></div>
+<p>Les anciens noms restent disponibles comme alias.</p>
+
+<h2>Ce qui change</h2>
+<ul>
+<li><strong>Clés :</strong> les ressources publiques s'utilisent sans clé. <code>apiKey</code> n'est géré que pour le WMTS privé.</li>
+<li><strong>Autoconfiguration :</strong> elle n'existe pas. Les métadonnées viennent d'un catalogue intégré ou des capabilities WMTS (<code>resolve: true</code>).</li>
+<li><strong>Chargement :</strong> un fichier JS et un fichier CSS, à placer après Leaflet 1.9.4. Plus de SDK à charger.</li>
+<li><strong>En plus :</strong> catalogue de couches, WFS, interrogation d'objets, mesures, comparateur, export et Panoramax.</li>
+</ul>
+
+<h2>Avant / après</h2>
+<pre><code>// avant
+L.geoportalLayer.WMTS({ layer: 'ORTHOIMAGERY.ORTHOPHOTOS' }).addTo(map);
+L.geoportalControl.SearchEngine().addTo(map);
+
+// après (les deux écritures fonctionnent)
+L.geoplateforme.wmts({ layer: 'ORTHOIMAGERY.ORTHOPHOTOS' }).addTo(map);
+L.geoplateforme.searchEngine().addTo(map);</code></pre>
+</article>
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>

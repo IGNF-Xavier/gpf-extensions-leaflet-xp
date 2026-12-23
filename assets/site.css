@@ -1,0 +1,48 @@
+:root { --bg:#fff; --fg:#1f2933; --muted:#5f6b7a; --line:#dde3e9; --soft:#f4f6f8; --accent:#0b6fa4; --warn-bg:#fff4e5; --warn-line:#f0b357; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.site-header .in { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.site-header .brand { font-weight: 700; color: var(--fg); text-decoration: none; margin-right: auto; }
+.site-header nav { display: flex; flex-wrap: wrap; }
+.site-header nav a { margin-right: 16px; text-decoration: none; color: var(--muted); }
+.site-header nav a:hover, .site-header nav a.on { color: var(--accent); }
+.tag { font-size: 12px; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 1px 8px; margin-left: 8px; font-weight: 600; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+main.doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; }
+.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; font-size: 14px; }
+.toc a { display: block; text-decoration: none; color: var(--muted); padding: 2px 0; }
+.toc a.h3 { padding-left: 14px; font-size: 13px; }
+.toc a:hover { color: var(--accent); }
+@media (max-width: 800px) { main.doc { display: block; } .toc { position: static; max-height: none; margin-bottom: 20px; } }
+h1 { line-height: 1.25; margin: 0 0 12px; }
+h2 { margin: 40px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+h3 { margin: 28px 0 8px; }
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 6px; padding: 10px 14px; margin: 16px 0; }
+code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: .9em; }
+pre { background: #111a24; color: #e6edf3; border-radius: 8px; padding: 14px 16px; overflow: auto; position: relative; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.copy { position: absolute; top: 8px; right: 8px; font-size: 12px; border: 1px solid #456; background: #1d2a38; color: #cde; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+th, td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: 6px 9px; }
+th { background: var(--soft); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 22px 0; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--fg); }
+.card:hover { border-color: var(--accent); }
+.card b { display: block; color: var(--accent); }
+.demo { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; display: block; }
+.demo.tall { height: 560px; }
+.demo-bar { font-size: 14px; margin: 6px 0 18px; }
+.playground { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; }
+@media (max-width: 900px) { .playground { grid-template-columns: 1fr; } }
+.playground textarea { width: 100%; height: 520px; font: 13px/1.5 Consolas, ui-monospace, monospace; border: 1px solid var(--line); border-radius: 8px; padding: 10px; white-space: pre; }
+.playground .demo { height: 520px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; align-items: center; }
+.toolbar select, .toolbar button { font: inherit; font-size: 14px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+.toolbar button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; padding: 18px; }
+main, article, .playground > * { min-width: 0; }
+code { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }

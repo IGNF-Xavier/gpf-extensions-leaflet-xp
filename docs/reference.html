@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Référence · Leaflet × Géoplateforme</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="doc">
+<aside class="toc"></aside>
+<article>
+<h1>Référence</h1>
+<p>Tout est rangé sous <code>L.geoplateforme</code>. Chaque couche et contrôle a une fabrique (<code>L.geoplateforme.route()</code>) et une classe (<code>L.geoplateforme.Route</code>).</p>
+
+<h2 id="couches">Couches</h2>
+<h3 id="wmts">wmts(options)</h3>
+<p>Hérite de <code>L.TileLayer</code> et accepte toutes ses options.</p>
+<div class="table"><table>
+<tr><th>Option</th><th>Défaut</th><th>Rôle</th></tr>
+<tr><td><code>layer</code></td><td></td><td>Identifiant de la couche</td></tr>
+<tr><td><code>style</code>, <code>format</code></td><td>selon la couche</td><td>À préciser pour une couche non connue, ou utiliser <code>resolve</code></td></tr>
+<tr><td><code>tileMatrixSet</code></td><td><code>PM</code> ou <code>2154_10cm</code></td><td>Choisi selon le CRS de la carte</td></tr>
+<tr><td><code>resolve</code></td><td><code>false</code></td><td>Complète format, style et zooms depuis les capabilities (≈ 3 Mo, chargées une fois) ; émet <code>resolved</code></td></tr>
+<tr><td><code>apiKey</code></td><td></td><td>Clé pour une ressource privée</td></tr>
+<tr><td><code>title</code>, <code>description</code>, <code>legend</code>, <code>metadata</code></td><td></td><td>Repris par le LayerSwitcher</td></tr>
+<tr><td><code>queryable</code></td><td><code>true</code></td><td><code>false</code> : ignorée par l'interrogation d'objets</td></tr>
+</table></div>
+<p><code>L.geoplateforme.knownLayers</code> liste les couches dont format, style et zooms sont intégrés.</p>
+
+<h3 id="wms">wms(options)</h3>
+<p>Hérite de <code>L.TileLayer.WMS</code>. Options propres : <code>layers</code>, <code>url</code> (autre serveur), <code>title</code>. Version 1.3.0 par défaut.</p>
+
+<h3 id="wfs">wfs(options)</h3>
+<p>Hérite de <code>L.GeoJSON</code> : vecteur chargé sur l'emprise visible.</p>
+<div class="table"><table>
+<tr><th>Option</th><th>Défaut</th><th>Rôle</th></tr>
+<tr><td><code>typeName</code></td><td></td><td>Nom de la couche WFS</td></tr>
+<tr><td><code>minZoom</code></td><td>10</td><td>Rien n'est chargé en dessous</td></tr>
+<tr><td><code>count</code></td><td>1000</td><td>Nombre maximal d'objets par chargement</td></tr>
+<tr><td><code>popup</code></td><td><code>true</code></td><td>Attributs au clic</td></tr>
+<tr><td><code>style</code>, <code>onEachFeature</code>, <code>pointToLayer</code></td><td></td><td>Comme <code>L.GeoJSON</code></td></tr>
+</table></div>
+<p>Événements : <code>load</code> (<code>count</code>), <code>truncated</code> (<code>count</code>), <code>toozoom</code>, <code>error</code>.</p>
+
+<h3 id="panoramaxLayer">panoramaxLayer(options)</h3>
+<p>Couverture Panoramax en tuiles vectorielles, visible à partir du zoom 12. Options : <code>lineColor</code>, <code>lineWidth</code>, <code>pointColor</code>, <code>pointRadius</code>. Méthodes (zoom 15 et plus) : <code>getPicturesAt(latlng, tolerancePx, max)</code>, <code>getPictureAt(latlng, tolerancePx)</code>. Événement : <code>select</code> (<code>id</code>, <code>latlng</code>, <code>properties</code>, <code>candidates</code>).</p>
+
+<h2 id="controles">Contrôles</h2>
+<p>Tous acceptent <code>position</code>. Les contrôles à panneau acceptent aussi <code>collapsed</code> (vrai par défaut), ont les méthodes <code>expand()</code>, <code>collapse()</code>, <code>toggle()</code> et émettent <code>expand</code>, <code>collapse</code> et <code>error</code>.</p>
+
+<h3 id="layerSwitcher">layerSwitcher</h3>
+<p>Option <code>layers</code> : <code>[{ layer, config }]</code>, de la couche du dessous à celle du dessus. <code>config</code> : <code>title</code>, <code>description</code>, <code>legends: [{ url }]</code>, <code>metadata: [{ url, title }]</code>, <code>quicklookUrl</code>, <code>visibility</code>, <code>opacity</code>, <code>removable</code>.</p>
+<p>Méthodes : <code>addLayer(layer, config)</code>, <code>removeLayer(layer)</code>. Événements : <code>visibility</code>, <code>opacity</code>, <code>reorder</code>, <code>layerremove</code>.</p>
+
+<h3 id="searchEngine">searchEngine</h3>
+<div class="table"><table>
+<tr><th>Option</th><th>Défaut</th></tr>
+<tr><td><code>indexes</code></td><td><code>['address', 'poi']</code> (aussi <code>'parcel'</code>)</td></tr>
+<tr><td><code>advancedSearch</code></td><td><code>false</code> : cases à cocher des index</td></tr>
+<tr><td><code>autocomplete</code>, <code>minChars</code>, <code>maximumEntries</code></td><td><code>true</code>, 3, 8</td></tr>
+<tr><td><code>zoomTo</code>, <code>marker</code></td><td>16, <code>true</code></td></tr>
+</table></div>
+<p>Méthode : <code>clear()</code>. Événement : <code>select</code> (<code>result</code>, <code>latlng</code>).</p>
+
+<h3 id="reverseGeocode">reverseGeocode</h3>
+<p>Options : <code>indexes</code> (les trois par défaut), <code>delimitation</code> (<code>'point'</code>, <code>'circle'</code>, <code>'extent'</code>), <code>maximumResponses</code> (10), <code>zoomTo</code> (17). Méthode : <code>clear()</code>. Événements : <code>results</code> (<code>results</code>, <code>center</code>), <code>select</code>. La recherche par rectangle est limitée par le service à 1 000 m de côté.</p>
+
+<h3 id="route">route</h3>
+<p>Options : <code>profiles</code> (<code>['car', 'pedestrian']</code>), <code>exclusions</code> (<code>['autoroute', 'tunnel', 'pont']</code>), <code>resource</code> (<code>'bdtopo-osrm'</code>), <code>fitBounds</code>, <code>style</code>.</p>
+<p>Méthodes : <code>setPoints(depart, arrivee, etapes)</code>, <code>compute()</code>, <code>clear()</code>. Événement : <code>route</code> (<code>result</code>).</p>
+
+<h3 id="isocurve">isocurve</h3>
+<p>Options : <code>profiles</code>, <code>resource</code> (<code>'bdtopo-valhalla'</code>), <code>fitBounds</code>, <code>style</code>. Méthodes : <code>setPoint(latlng)</code>, <code>compute()</code>, <code>clear()</code>. Événement : <code>isocurve</code> (<code>result</code>, <code>layer</code>).</p>
+
+<h3 id="mousePosition">mousePosition</h3>
+<p>Options : <code>systems</code> (<code>'DD'</code>, <code>'DM'</code>, <code>'DMS'</code>, <code>'Lambert93'</code>, <code>'Mercator'</code>), <code>system</code> (système initial), <code>displayAltitude</code>, <code>altitudeDelay</code> (300 ms). Événement : <code>altitude</code> (<code>latlng</code>, <code>altitude</code>).</p>
+<p>Système personnalisé, avec une fonction ou une définition Proj4 (Proj4 doit alors être chargé) :</p>
+<pre><code>L.geoplateforme.mousePosition({
+    systems: ['DD', { key: 'utm31', label: 'UTM 31N', proj4: '+proj=utm +zone=31 +datum=WGS84' }]
+});</code></pre>
+
+<h3 id="elevationPath">elevationPath</h3>
+<p>Options : <code>sampling</code> (50), <code>mode</code> (<code>'simple'</code> ou <code>'accurate'</code>), <code>target</code> (élément ou id où dessiner le profil), <code>profileHeight</code> (150), <code>style</code>. Méthodes : <code>setPath(latlngs)</code>, <code>clear()</code>. Événement : <code>profile</code> (<code>profile</code> : <code>[{ latlng, z, dist }]</code>). Le profil s'exporte en CSV.</p>
+
+<h3 id="layerCatalog">layerCatalog</h3>
+<p>Options : <code>layerSwitcher</code> (où ajouter les couches), <code>types</code> (<code>['WMTS', 'WMS', 'WFS']</code>), <code>pageSize</code> (20), <code>minChars</code> (2), <code>zoomOnAdd</code>. Méthodes : <code>addLayer(item)</code>, <code>removeLayer(item)</code>. Événements : <code>results</code>, <code>add</code>, <code>remove</code>. Seules les ressources publiques sont proposées.</p>
+
+<h3 id="featureInfo">featureInfo</h3>
+<p>Interroge au clic les couches WMTS et WMS visibles. Options : <code>infoFormat</code> (<code>'application/json'</code>), <code>maxFeatures</code> (5 par couche), <code>filter(layer)</code>. Méthodes : <code>activate()</code>, <code>deactivate()</code>, <code>toggle()</code>. Événement : <code>info</code> (<code>latlng</code>, <code>results</code>). Les fonds de carte sans objets ne renvoient rien.</p>
+
+<h3 id="measure">measure</h3>
+<p>Options : <code>modes</code> (<code>['distance', 'area', 'azimuth']</code>), <code>style</code>. Méthode : <code>clear()</code>. Événement : <code>measure</code> (<code>mode</code>, <code>points</code>).</p>
+
+<h3 id="compare">compare</h3>
+<p>Options : <code>layers</code> (<code>[{ layer, title }]</code>, au moins deux), <code>left</code> (0), <code>right</code> (1), <code>ratio</code> (0.5). Le curseur est actif quand le panneau est ouvert. Événement : <code>slide</code> (<code>ratio</code>).</p>
+
+<h3 id="exportMap">exportMap</h3>
+<p>Options : <code>filename</code>, <code>scales</code> (<code>[1, 2]</code>). Événement : <code>export</code> (<code>blob</code>, <code>print</code>). Les tuiles doivent être servies avec CORS ; les popups ne sont pas dessinées.</p>
+
+<h3 id="panoramax">panoramax</h3>
+<p>Options : <code>layer</code> (couche existante), <code>coneLength</code> (30 m), <code>panTo</code>. Méthode : <code>show(idOuPhoto)</code>. Événement : <code>picture</code> (<code>picture</code>).</p>
+
+<h3 id="panoramaViewer">PanoramaViewer</h3>
+<p>Visualiseur WebGL de photos équirectangulaires, utilisable sans carte. L'image doit être servie avec CORS.</p>
+<pre><code>var viewer = new L.geoplateforme.PanoramaViewer(element, { yaw: 0, pitch: 0, fov: 75, minFov: 25, maxFov: 100 });
+viewer.load(url);
+viewer.on('view', function (e) { console.log(e.yaw, e.pitch, e.fov); });</code></pre>
+<p>Méthodes : <code>load(url)</code>, <code>setView(yaw, pitch, fov)</code>, <code>getView()</code>, <code>toggleFullscreen()</code>, <code>destroy()</code>. <code>L.geoplateforme.PanoramaViewer.supported()</code> indique si WebGL est disponible.</p>
+
+<h2 id="services">Services sans interface</h2>
+<p>Chaque fonction de <code>L.geoplateforme.services</code> retourne une promesse.</p>
+<div class="table"><table>
+<tr><th>Fonction</th><th>Paramètres</th></tr>
+<tr><td><code>complete(texte, opts)</code></td><td><code>types</code>, <code>max</code>, <code>terr</code></td></tr>
+<tr><td><code>search(texte, opts)</code></td><td><code>indexes</code>, <code>limit</code></td></tr>
+<tr><td><code>reverse(opts)</code></td><td><code>latlng</code> ou <code>searchgeom</code>, <code>indexes</code>, <code>limit</code></td></tr>
+<tr><td><code>route(opts)</code></td><td><code>start</code>, <code>end</code>, <code>via</code>, <code>profile</code>, <code>optimization</code>, <code>exclusions</code>, <code>resource</code></td></tr>
+<tr><td><code>isochrone(opts)</code></td><td><code>point</code>, <code>costType</code>, <code>costValue</code>, <code>unit</code>, <code>profile</code>, <code>direction</code>, <code>resource</code></td></tr>
+<tr><td><code>elevation(latlngs)</code></td><td>Altitudes de points</td></tr>
+<tr><td><code>elevationLine(latlngs, opts)</code></td><td><code>sampling</code>, <code>mode</code></td></tr>
+<tr><td><code>searchLayers(opts)</code></td><td><code>text</code>, <code>type</code>, <code>theme</code>, <code>page</code>, <code>size</code></td></tr>
+<tr><td><code>panoramaxPicture(id)</code>, <code>panoramaxItem(href)</code></td><td>Métadonnées d'une photo</td></tr>
+</table></div>
+<pre><code>L.geoplateforme.services.search('73 avenue de Paris, Saint-Mandé', { limit: 1 })
+    .then(function (r) { console.log(r[0].label, r[0].latlng); });</code></pre>
+
+<h3 id="utilitaires">Utilitaires</h3>
+<p><code>getCapabilities()</code>, <code>layerFromCatalog(item)</code>, <code>captureMap(map, { scale, title })</code> (retourne un <code>canvas</code>), <code>toLambert93(lat, lng)</code>, <code>decodeMVT(arrayBuffer)</code>, <code>crs.EPSG2154</code> (requiert Proj4Leaflet).</p>
+
+<h2 id="configuration">Configuration</h2>
+<h3 id="urls">URL des services</h3>
+<pre><code>L.geoplateforme.setConfig({ geocoding: 'https://exemple.fr/geocodage' });</code></pre>
+<div class="table"><table>
+<tr><th>Clé</th><th>Valeur par défaut</th></tr>
+<tr><td><code>wmts</code></td><td>https://data.geopf.fr/wmts</td></tr>
+<tr><td><code>wms</code></td><td>https://data.geopf.fr/wms-r/wms</td></tr>
+<tr><td><code>wfs</code></td><td>https://data.geopf.fr/wfs/ows</td></tr>
+<tr><td><code>geocoding</code></td><td>https://data.geopf.fr/geocodage</td></tr>
+<tr><td><code>route</code></td><td>https://data.geopf.fr/navigation/itineraire</td></tr>
+<tr><td><code>isochrone</code></td><td>https://data.geopf.fr/navigation/isochrone</td></tr>
+<tr><td><code>altimetry</code></td><td>https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest</td></tr>
+<tr><td><code>search</code></td><td>https://data.geopf.fr/recherche/api/indexes/geoplateforme</td></tr>
+<tr><td><code>panoramax</code></td><td>https://api.panoramax.xyz/api</td></tr>
+<tr><td><code>panoramaxViewer</code></td><td>https://panoramax.ign.fr/</td></tr>
+</table></div>
+
+<h3 id="langue">Langue et libellés</h3>
+<pre><code>L.geoplateforme.setLang('en');   // 'fr' par défaut ; à appeler avant de créer les contrôles
+L.geoplateforme.addMessages('fr', { search: 'Trouver un lieu' });</code></pre>
+
+<h3 id="apparence">Apparence</h3>
+<p>Les couleurs se changent par variables CSS.</p>
+<pre><code>.gpf-control {
+    --gpf-accent: #7a1fa2;
+    --gpf-accent-fg: #fff;
+    --gpf-bg: #fff;
+    --gpf-fg: #1f2933;
+}</code></pre>
+</article>
+</main>
+<script src="../assets/site.js"></script>
+</body>
+</html>
